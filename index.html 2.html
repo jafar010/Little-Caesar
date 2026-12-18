@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#170b05" />
+  <title>Today's Top Promotion</title>
+  <style>
+    :root {
+      --bg: #160a04;
+      --panel: #1d0e07;
+      --panel-soft: #2b160d;
+      --orange: #ff641b;
+      --orange-deep: #e94b00;
+      --text: #fffaf5;
+      --muted: #a9a9b4;
+      --line: rgba(255, 111, 36, .32);
+      --blue-line: rgba(56, 113, 174, .30);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 23%, rgba(137, 48, 6, .30), transparent 48%),
+        radial-gradient(ellipse at 50% 58%, rgba(87, 31, 6, .22), transparent 50%),
+        var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: min(100% - 40px, 900px);
+      margin: 0 auto;
+      padding: 48px 0 42px;
+    }
+    .header { text-align: center; margin: 0 0 34px; }
+    .eyebrow {
+      color: #ff743b;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      margin-bottom: 3px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(42px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 20px;
+      padding: 11px 21px;
+      border: 1px solid rgba(255, 119, 49, .27);
+      border-radius: 999px;
+      background: rgba(25, 12, 7, .82);
+      color: #b8b5b8;
+      font-size: 16px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px rgba(255, 100, 27, .5); }
+    .bullet { color: #6c6260; }
+    .offer-card {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 34px 34px 30px;
+      background: linear-gradient(145deg, rgba(36, 17, 8, .97), rgba(20, 10, 5, .98));
+      box-shadow: 0 20px 55px rgba(0,0,0,.28), 0 0 35px rgba(220, 70, 0, .10);
+    }
+    .gift-banner {
+      min-height: 300px;
+      border: 1px solid rgba(255, 156, 85, .45);
+      border-radius: 25px;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(112deg, #f15a05 0%, #a93b11 46%, #14233b 100%);
+      background-size: 38px 38px, 38px 38px, auto;
+    }
+    .banner-copy { position: relative; z-index: 1; }
+    .member-tag {
+      display: inline-block;
+      padding: 9px 17px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    .brand {
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .tagline { margin: 0; font-size: 18px; color: #f0e0d7; }
+    .value { margin: 25px 0 0; font-size: 42px; font-weight: 900; }
+    .value small { color: #ff7b39; font-size: 19px; letter-spacing: 1px; }
+    .gift-card-art {
+      width: min(42%, 300px);
+      min-width: 230px;
+      aspect-ratio: 1.48;
+      padding: 20px 23px;
+      border: 1px solid rgba(191, 211, 222, .55);
+      border-radius: 24px;
+      transform: rotate(-4deg);
+      background: linear-gradient(135deg, #170d0a, #69220e 70%, #31140e);
+      box-shadow: 0 18px 25px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .diamond { color: var(--orange); font-size: 28px; }
+    .gift-label { background: rgba(255,255,255,.12); color: #c8d5df; padding: 6px 11px; border-radius: 7px; font-size: 12px; letter-spacing: 2px; font-weight: 800; }
+    .card-amount { font-size: 38px; font-weight: 900; margin-top: 5px; }
+    .card-brand { color: #d8e1e9; letter-spacing: 4px; font-size: 13px; font-weight: 800; }
+    .card-bottom { display:flex; justify-content:space-between; align-items:center; color:#c8cbd0; font-size:12px; letter-spacing:1px; }
+    .chip { width: 22px; height: 13px; border-radius: 3px; background: #d5e0e3; }
+    .offer-title { text-align:center; font-size: clamp(27px, 4.8vw, 43px); line-height:1.15; margin: 34px 0 14px; font-weight: 800; }
+    .offer-subtitle { text-align:center; color:#c1c1c8; font-size: clamp(16px, 2.5vw, 22px); margin:0 0 38px; }
+    .claim-button {
+      display:block; width:100%; text-align:center; text-decoration:none;
+      border-radius: 23px; padding: 23px 20px;
+      color:white; font-size: 25px; font-weight: 900; letter-spacing:.4px;
+      background: linear-gradient(100deg, #f15a00, #ff5b1d);
+      box-shadow: 0 12px 30px rgba(240, 76, 0, .23);
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .claim-button:hover { transform: translateY(-2px); filter:brightness(1.08); }
+    .claim-button:focus-visible { outline:3px solid white; outline-offset:4px; }
+    .availability { text-align:center; color:#aeb0bb; margin:24px 0 0; font-size:16px; }
+    .check { color:#ff6828; font-weight:900; font-size:22px; vertical-align:-1px; }
+    .steps {
+      margin-top: 42px;
+      padding: 34px 38px 38px;
+      border:1px solid var(--blue-line);
+      border-radius:30px;
+      background:rgba(31, 15, 8, .88);
+    }
+    .steps-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:28px; }
+    .steps-heading h2 { margin:0; color:#ff6b2d; font-size:22px; letter-spacing:3px; }
+    .steps-heading span { color:#a9aab5; font-size:16px; }
+    .step {
+      display:flex; align-items:center; gap:28px;
+      padding:24px 22px;
+      border:1px solid rgba(154, 103, 70, .19);
+      border-radius:24px;
+      background:rgba(54, 29, 17, .58);
+      margin-top:22px;
+    }
+    .step-icon {
+      width:86px; height:86px; flex:0 0 86px;
+      border:1px solid rgba(255, 102, 23, .58); border-radius:22px;
+      display:grid; place-items:center; position:relative;
+      background:linear-gradient(145deg, #6b2d0e, #3d1b0d);
+      font-size:34px;
+    }
+    .number {
+      position:absolute; left:-10px; top:-10px; width:38px; height:38px;
+      border-radius:50%; display:grid; place-items:center;
+      color:#1b0c05; background:#ff681e; font-size:18px; font-weight:900;
+    }
+    .step h3 { margin:0 0 7px; font-size:23px; }
+    .step p { margin:0; color:#aeb0bb; font-size:19px; line-height:1.55; }
+    footer { text-align:center; padding:55px 12px 12px; color:#89909e; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:26px; margin-bottom:28px; font-size:19px; }
+    .footer-links a { color:#a9afbd; text-decoration:none; }
+    .footer-links a:hover { color:white; text-decoration:underline; }
+    .disclaimer { max-width:760px; margin:0 auto; font-size:17px; line-height:1.65; }
+    .domain-pill { display:inline-block; margin-top:45px; padding:15px 30px; border:1px solid rgba(166, 112, 78, .28); border-radius:999px; background:rgba(54, 34, 24, .7); color:#eee5df; font-size:18px; }
+    @media (max-width:650px) {
+      .page { width:min(100% - 28px, 900px); padding-top:34px; }
+      .header { margin-bottom:27px; }
+      .eyebrow { font-size:12px; letter-spacing:4px; }
+      .live-pill { font-size:14px; padding:10px 15px; }
+      .offer-card { padding:18px 18px 23px; border-radius:25px; }
+      .gift-banner { min-height:0; padding:22px 20px; border-radius:20px; gap:10px; }
+      .member-tag { font-size:11px; padding:8px 12px; letter-spacing:1px; }
+      .brand { font-size:27px; margin-top:12px; }
+      .tagline { font-size:14px; max-width:190px; }
+      .value { font-size:34px; margin-top:18px; }
+      .value small { font-size:15px; }
+      .gift-card-art { width:39%; min-width:0; padding:12px 10px; border-radius:15px; }
+      .diamond { font-size:19px; }
+      .gift-label { font-size:8px; padding:5px 6px; letter-spacing:1px; }
+      .card-amount { font-size:27px; }
+      .card-brand { font-size:8px; letter-spacing:2px; }
+      .card-bottom { font-size:7px; }
+      .chip { width:15px; height:9px; }
+      .offer-title { margin:27px 0 11px; font-size:27px; }
+      .offer-subtitle { font-size:16px; margin-bottom:30px; }
+      .claim-button { border-radius:18px; padding:20px 12px; font-size:21px; }
+      .availability { font-size:13px; line-height:1.5; margin-top:20px; }
+      .steps { margin-top:30px; padding:25px 20px 26px; border-radius:25px; }
+      .steps-heading h2 { font-size:17px; letter-spacing:2px; }
+      .steps-heading span { font-size:13px; }
+      .step { gap:18px; padding:18px 14px; border-radius:20px; margin-top:16px; }
+      .step-icon { width:68px; height:68px; flex-basis:68px; border-radius:17px; font-size:28px; }
+      .number { width:32px; height:32px; font-size:15px; }
+      .step h3 { font-size:17px; margin-bottom:5px; }
+      .step p { font-size:14px; line-height:1.5; }
+      footer { padding-top:40px; }
+      .footer-links { gap:17px; font-size:15px; margin-bottom:22px; }
+      .disclaimer { font-size:13px; }
+      .domain-pill { font-size:15px; margin-top:35px; padding:13px 23px; }
+    }
+    @media (max-width:390px) {
+      .gift-banner { padding:18px 14px; }
+      .brand { font-size:23px; }
+      .tagline { font-size:12px; }
+      .gift-card-art { padding:9px 8px; }
+      .card-amount { font-size:23px; }
+      .step { gap:14px; }
+      .step-icon { width:58px; height:58px; flex-basis:58px; font-size:24px; }
+      .step p { font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="eyebrow">TODAY'S TOP</div>
+      <h1>PROMOTION</h1>
+      <div class="live-pill"><span class="dot"></span><span>1 offer live</span><span class="bullet">•</span><span>Updated today</span></div>
+    </header>
+
+    <section class="offer-card" aria-labelledby="offer-title">
+      <div class="gift-banner">
+        <div class="banner-copy">
+          <span class="member-tag">● &nbsp; MEMBER EXCLUSIVE</span>
+          <div class="brand">LITTLE<br />CAESARS</div>
+          <p class="tagline">Official Pizza &amp; Food Reward</p>
+          <p class="value">$100 <small>VALUE</small></p>
+        </div>
+        <div class="gift-card-art" aria-label="Illustrative one hundred dollar gift card graphic">
+          <div class="card-top"><span class="diamond">◆</span><span class="gift-label">GIFT CARD</span></div>
+          <div class="card-amount">$100</div>
+          <div class="card-brand">LITTLE CAESARS</div>
+          <div class="card-bottom"><span>IN-STORE &amp; ONLINE</span><span class="chip"></span></div>
+        </div>
+      </div>
+
+      <h2 class="offer-title" id="offer-title">$100 Little Caesars Gift Card</h2>
+      <p class="offer-subtitle">Limited-time Little Caesars pizza &amp; food reward</p>
+      <!-- Replace #claim with your verified destination URL before publishing. -->
+      <a class="claim-button" href="https://linkthem.net/?offer_id=4335&amp;aff_id=186109" target="_blank" rel="noopener noreferrer" aria-label="Claim now">CLAIM NOW &nbsp;⟶</a>
+      <p class="availability"><span class="check">✓</span> Valid for in-store and online purchases • Limited availability</p>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <div class="steps-heading"><h2 id="steps-title">HOW IT WORKS</h2><span>3 quick steps</span></div>
+      <article class="step">
+        <div class="step-icon"><span class="number">1</span>✦</div>
+        <div><h3>Click “Claim Now”</h3><p>Tap the button above to access the reward information and claim process.</p></div>
+      </article>
+      <article class="step">
+        <div class="step-icon"><span class="number">2</span>☑️</div>
+        <div><h3>Complete Quick Steps</h3><p>Review the eligibility requirements and complete any required steps.</p></div>
+      </article>
+      <article class="step">
+        <div class="step-icon"><span class="number">3</span>🎁</div>
+        <div><h3>Check Your Reward Status</h3><p>If eligible, follow the instructions provided by the promotion organizer to redeem your reward.</p></div>
+      </article>
+    </section>
+
+    <footer>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#privacy">Privacy Policy</a><span>•</span>
+        <a href="#terms">Terms</a><span>•</span>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+      <p class="disclaimer" id="disclaimer">Independent promotional information page. Little Caesars® is a registered trademark of Little Caesar Enterprises, Inc. This page is not sponsored, endorsed, or administered by Little Caesars. Rewards, eligibility, and availability must be confirmed with the promotion organizer.</p>
+    </footer>
+  </main>
+</body>
+</html>
